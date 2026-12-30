@@ -1,0 +1,21 @@
+{
+  "_note": "Made-up example record. Not real shipment data.",
+  "bl_number": "DEMO1234567",
+  "container_numbers": ["ABCU1234567", "ABCU7654321"],
+  "carrier": "Demo Line",
+  "mode": "container",
+  "origin": "Shanghai, CN",
+  "destination": "Your City Port",
+  "vessel": "DEMO EXPRESS",
+  "status": "In transit",
+  "eta": "2027-01-20",
+  "previous_eta": "2027-01-14",
+  "eta_change_days": 6,
+  "transshipment_port": "Singapore, SG",
+  "last_update": "2027-01-05T09:30:00Z",
+  "events": [
+    { "time": "2026-12-20T08:00:00Z", "event": "Loaded on vessel", "location": "Shanghai, CN" },
+    { "time": "2027-01-02T14:10:00Z", "event": "Transshipment discharge", "location": "Singapore, SG" },
+    { "time": "2027-01-04T22:45:00Z", "event": "Loaded on next vessel", "location": "Singapore, SG" }
+  ]
+}
