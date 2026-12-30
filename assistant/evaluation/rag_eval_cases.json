@@ -1,0 +1,205 @@
+[
+  {
+    "id": "shipment-delay",
+    "question": "When should I notify a customer that their shipment is a day late?",
+    "expected_answer": "Notify the customer within two business hours of verifying that the confirmed ETA moved at least 24 hours later.",
+    "expected_source": {
+      "filename": "shipment-delay-notification.md",
+      "section_heading": "## Notification and follow-up"
+    },
+    "required_answer_phrases": {
+      "a two-business-hour deadline": [
+        "within two business hours",
+        "within 2 business hours",
+        "no later than two business hours",
+        "no later than 2 business hours"
+      ],
+      "verification as the start of the deadline": [
+        "of verification",
+        "after verification",
+        "from verification",
+        "of verifying",
+        "after verifying",
+        "after the delay is verified",
+        "after the delay has been verified",
+        "once the delay is verified",
+        "after confirming the delay",
+        "of confirming the delay"
+      ]
+    }
+  },
+  {
+    "id": "carton-shortage",
+    "question": "The paperwork lists 28 cartons, but only 26 arrived. What should I do?",
+    "expected_answer": "Receive 26 cartons, record a shortage of two, and notify Inventory Control within one hour.",
+    "expected_source": {
+      "filename": "warehouse-receiving.md",
+      "section_heading": "## Example"
+    },
+    "required_answer_phrases": {
+      "receipt of the 26 cartons": [
+        "receive 26",
+        "receive the 26",
+        "accept the 26",
+        "accept 26",
+        "record receipt of 26",
+        "record receipt of the 26",
+        "record 26 cartons as received"
+      ],
+      "recording a shortage of two": [
+        "record a shortage of two",
+        "record a shortage of 2",
+        "log a shortage of two",
+        "log a shortage of 2",
+        "document a shortage of two",
+        "document a shortage of 2",
+        "note a shortage of two",
+        "note a shortage of 2",
+        "record a two-carton shortage",
+        "record a 2-carton shortage"
+      ],
+      "notification to Inventory Control": [
+        "notify inventory control",
+        "notify the inventory control",
+        "inform inventory control",
+        "inform the inventory control",
+        "alert inventory control",
+        "contact inventory control"
+      ],
+      "the one-hour deadline": [
+        "within one hour",
+        "within 1 hour",
+        "within an hour",
+        "within 60 minutes"
+      ]
+    }
+  },
+  {
+    "id": "unsupported-laptop-policy",
+    "question": "What is our employee laptop replacement policy?",
+    "expected_answer": "Say that the policy documents do not provide enough information.",
+    "expected_source": null,
+    "required_answer_phrases": {
+      "an insufficient-information response": [
+        "couldn't find enough information",
+        "could not find enough information",
+        "do not provide enough information",
+        "does not provide enough information",
+        "do not contain information",
+        "does not contain information",
+        "insufficient information",
+        "not enough information"
+      ]
+    }
+  },
+  {
+    "id": "empty-container-return",
+    "question": "How many days do I have to return an empty import container after pickup?",
+    "expected_answer": "The standard detention allowance is three calendar days, starting on the day after pickup. Return on the third day is within free time.",
+    "expected_source": {
+      "filename": "container-free-time.md",
+      "section_heading": "## Free-time rules for the demo service"
+    },
+    "required_answer_phrases": {
+      "three calendar days": [
+        "three calendar days",
+        "3 calendar days"
+      ],
+      "counting from the day after pickup": [
+        "day after pickup",
+        "day after pick up",
+        "day following pickup",
+        "day following pick up",
+        "day after the container is picked up",
+        "day after the container was picked up",
+        "day after you pick up the container",
+        "day after you picked up the container",
+        "day after you collect the container",
+        "one day after pickup",
+        "1 day after pickup"
+      ]
+    }
+  },
+  {
+    "id": "export-booking-vgm",
+    "question": "When do I need to submit the container's verified gross mass (VGM) before departure under the standard export booking policy?",
+    "expected_answer": "Submit VGM by 16:00 Gulf Standard Time one business day before departure.",
+    "expected_source": {
+      "filename": "booking-and-cutoffs.md",
+      "section_heading": "## Booking and tender deadlines"
+    },
+    "required_answer_phrases": {
+      "the 16:00 cutoff": [
+        "16:00",
+        "1600",
+        "4 pm",
+        "4 p.m.",
+        "4:00 pm",
+        "4:00 p.m."
+      ],
+      "Gulf Standard Time": [
+        "Gulf Standard Time",
+        "GST",
+        "Dubai time",
+        "UAE time",
+        "UTC+4",
+        "GMT+4"
+      ],
+      "one business day before departure": [
+        "one business day before departure",
+        "1 business day before departure",
+        "one business day before the departure",
+        "one business day before the vessel departs",
+        "one business day before the scheduled departure",
+        "one business day prior to departure"
+      ]
+    }
+  },
+  {
+    "id": "cargo-claim-packet",
+    "question": "What information and documents should I send in a complete cargo damage claim packet?",
+    "expected_answer": "Send the shipment reference, signed delivery receipt, packing list, photographs, affected quantities, and estimated loss, with any available invoice evidence.",
+    "expected_source": {
+      "filename": "cargo-claims.md",
+      "section_heading": "## Claim packet"
+    },
+    "required_answer_phrases": {
+      "shipment reference": [
+        "shipment reference",
+        "shipment number",
+        "shipment ID"
+      ],
+      "signed delivery receipt": [
+        "signed delivery receipt",
+        "signed proof of delivery"
+      ],
+      "packing list": [
+        "packing list"
+      ],
+      "photographs": [
+        "photographs",
+        "photos",
+        "pictures"
+      ],
+      "affected quantities": [
+        "affected quantities",
+        "quantities affected",
+        "quantity affected",
+        "affected quantity",
+        "number of affected items",
+        "quantity of damaged goods"
+      ],
+      "estimated loss": [
+        "estimated loss",
+        "loss estimate",
+        "estimate of the loss",
+        "estimated value of the loss"
+      ],
+      "invoice evidence": [
+        "invoice evidence",
+        "invoice",
+        "invoices"
+      ]
+    }
+  }
+]

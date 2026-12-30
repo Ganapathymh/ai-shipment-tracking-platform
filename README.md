@@ -1,6 +1,6 @@
 # AI Shipment Tracking & Logistics Operations Platform
 
-An end-to-end logistics platform built for a trading company: it tracks ocean shipments automatically, alerts the team when something changes, manages purchase orders and project worksheets, and sends clients branded progress updates with an AI-generated status image.
+An end-to-end logistics platform built for a trading company: it tracks ocean shipments automatically, alerts the team when something changes, manages purchase orders and project worksheets, sends clients branded progress updates with an AI-generated status image, and includes an **AI assistant** that answers shipment and procedure questions using **tool calling and RAG**.
 
 It runs in production on a self-hosted **n8n** workflow (≈300 nodes, 22 webhook endpoints, 3 schedules) with a single-page web dashboard as the front end.
 
@@ -25,6 +25,7 @@ It runs in production on a self-hosted **n8n** workflow (≈300 nodes, 22 webhoo
 | **PO & project management** | Imports, exports and projects; purchase orders with line items; delivery tracking (container and break-bulk); PO progress report page. |
 | **Worksheets & Excel** | Project worksheets with Excel upload, validation and download; bulk vendor/client import. |
 | **Secure access** | E-mail one-time-code sign-in (crypto-random codes and session tokens), section-based permissions per user, user administration and an activity log. |
+| **AI assistant (RAG + tool calling)** | Staff ask questions in plain English. Shipment questions use LLM **tool calling** over PostgreSQL; procedure questions use a **RAG pipeline** (chunking, OpenAI embeddings, semantic search, grounded answers with sources). Includes retrieval evaluation and 24 unit tests. See [assistant/](assistant/). |
 | **Unsubscribe** | Clients can opt out of update e-mails through a signed link. |
 
 ## Architecture
@@ -45,6 +46,11 @@ flowchart LR
         L --> M[Microsoft 365 / Outlook<br/>alerts, codes, client e-mails]
     end
     P <--> PC[(Portcast<br/>tracking provider)]
+    U -- questions --> A
+    subgraph AST[AI Logistics Assistant - FastAPI]
+        A[Agent<br/>OpenAI Responses API] -- tool calls --> DB[(PostgreSQL<br/>shipments)]
+        A -- RAG --> R[Embeddings index<br/>policy documents]
+    end
 ```
 
 More detail on each workflow section: [docs/architecture.md](docs/architecture.md).
@@ -52,6 +58,12 @@ More detail on each workflow section: [docs/architecture.md](docs/architecture.m
 ## Repository layout
 
 ```
+assistant/                  AI Logistics Assistant: tool calling + RAG (Python, FastAPI)
+  api.py, main.py           API endpoints and tool-calling agent
+  read_documents.py         Ingestion and chunking
+  semantic_search.py        Embeddings and semantic search
+  policy_index.py           Saved embeddings index
+  evaluation/, tests/       Retrieval evaluation and 24 unit tests
 frontend/
   shipment-tracker.html     Single-page dashboard (vanilla JS, no build step)
 n8n/
@@ -72,7 +84,7 @@ sample-data/
 
 ## Tech stack
 
-n8n (self-hosted) · JavaScript (n8n Code nodes, vanilla JS front end) · n8n Data Tables · Portcast API (REST + push webhooks) · OpenAI Images API · Microsoft 365 / Outlook · Vercel (front-end hosting) · DigitalOcean + Caddy (n8n hosting)
+Python · FastAPI · Pydantic · OpenAI (Responses API, embeddings, Images) · PostgreSQL · pytest · n8n (self-hosted) · JavaScript (n8n Code nodes, vanilla JS front end) · n8n Data Tables · Portcast API (REST + push webhooks) · OpenAI Images API · Microsoft 365 / Outlook · Vercel (front-end hosting) · DigitalOcean + Caddy (n8n hosting)
 
 ## Engineering notes
 
